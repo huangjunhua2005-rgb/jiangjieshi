@@ -4,7 +4,6 @@
 
 一个极小的 macOS 桌面浮窗：屏幕右边浮一个小圆圈，看课时点它框选截图，截图自动保存并复制到剪贴板，然后发给你的 AI 助手讲解。为考研看课场景而做，小到不碍事。
 
-![icon](chiang.png)
 
 ## 功能
 
@@ -49,7 +48,7 @@ chmod +x 讲解石.command && xattr -dr com.apple.quarantine 讲解石.command
 |---|---|
 | `讲解石.command` | 启动/自安装脚本（双击这个） |
 | `main.swift` | 浮窗源码（单文件，Cocoa） |
-| `chiang.png` | 图标图片 |
+| `chiang.png` | 图标图片（内嵌在启动脚本里，首次运行自动还原） |
 | `讲解石-说明书.md` | 详细说明书 |
 | `先看我-使用说明.txt` | 分享包使用说明 |
 
