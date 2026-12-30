@@ -1,59 +1,69 @@
 # 讲解石 JiangJieShi
 
-> 看网课听不懂？点一下，截图，让 AI 给你讲。
+一个会动的头像截图浮窗，钉在屏幕上。看网课听不懂时，点一下它框选截图，
+再把截图发给你的 AI 让它一步一步讲解。
 
-一个极小的 macOS 桌面浮窗：屏幕右边浮一个小圆圈，看课时点它框选截图，截图自动保存并复制到剪贴板，然后发给你的 AI 助手讲解。为考研看课场景而做，小到不碍事。
+> 本工具只负责截图浮窗，**讲解需要你自有 AI**（把截图发到你的 AI 聊天里，说「讲解」即可）。
 
+支持 **macOS** 和 **Windows** 双平台。
 
 ## 功能
 
-- **一键框选截图**：点浮窗 → 拖动框选 → 松手完成，边框闪橙色确认
-- **自动保存 + 剪贴板**：截图存 `~/ai-team/study-shots/shot-日期_时间.png`，同时复制到剪贴板，Cmd+V 直接粘贴
-- **只保留 1 小时**：超时截图自动删除，不攒垃圾（启动时、截图前、运行中每 10 分钟清理）
-- **极小浮窗**：46px 圆形，常驻所有桌面，可拖动，右键退出
-- **自安装**：双击启动文件自动编译、装图标、建目录，无需手动配置
+- **会动的浮窗**：46px 圆形头像，闲置时呼吸缩放 + 上下浮动 + 绿色光圈脉冲，
+  鼠标悬停放大抖动，按下缩小，截图成功边框闪橙弹跳
+- **短按截图**：短按（0.4 秒内松手）进入框选，拖动选区域，Esc 取消；
+  截图自动存档并复制到剪贴板，可直接粘贴到聊天窗口
+- **长按移动**：长按 0.4 秒头像放大、边框变橙，进入移动模式，拖动落位并记住位置；
+  没长按直接拖拖不动，防误拖
+- **右键退出**（Windows 版右键菜单还可打开截图文件夹）
+- **截图只保留 1 小时**，超时自动删除，不占硬盘
+- 小巧不碍事，始终置顶
 
-## 快速开始
+## macOS 版
 
-仅支持 macOS。需要 Xcode 命令行工具（首次运行会提示安装）。
+在 `mac/` 目录：
 
-```bash
-git clone https://github.com/huangjunhua2005-rgb/jiangjieshi.git
-cd jiangjieshi
-chmod +x 讲解石.command && xattr -dr com.apple.quarantine 讲解石.command
-./讲解石.command
+1. 下载 `mac/讲解石.command` 和 `mac/main.swift`，放在同一文件夹
+2. 双击 `讲解石.command`，首次运行自动编译并打开浮窗
+   （需要 Xcode 命令行工具，没有的话终端运行 `xcode-select --install`）
+3. 若被 Gatekeeper 拦截：弹窗点「完成」不要点废纸篓，终端运行
+   `chmod +x 讲解石.command && xattr -dr com.apple.quarantine 讲解石.command` 后再双击；
+   或到系统设置 → 隐私与安全性 → 点「仍要打开」
+4. 截图存到 `~/ai-team/study-shots/`
+
+头像图片内嵌在启动脚本里，首次运行自动还原，仓库不放二进制文件。
+
+## Windows 版
+
+在 `windows/` 目录：
+
+1. 先装 Python 3.9 以上：https://www.python.org/downloads/
+   （安装时勾选 "Add python.exe to PATH"；tkinter 随 Python 自带）
+2. 双击 `windows/启动讲解石.bat`，首次运行自动安装 Pillow 库（需联网），
+   之后双击即可启动。源码 `jiangjieshi.pyw` 单文件，头像 base64 内嵌
+3. 截图存到「图片\jiangjieshi-shots」，位置记在 `%APPDATA%\JiangJieShi\position.json`
+4. 开机自启：Win+R 输入 `shell:startup`，把 bat 的快捷方式放进去
+
+详见 `windows/使用说明.txt`。
+
+## 仓库结构
+
+```
+mac/
+  main.swift        macOS 版源码（Swift + Cocoa）
+  讲解石.command     macOS 一键启动（自编译、图标内嵌）
+windows/
+  jiangjieshi.pyw   Windows 版源码（Python + tkinter + Pillow，头像内嵌）
+  启动讲解石.bat     Windows 一键启动（自动装 Pillow）
+  使用说明.txt       Windows 使用说明
+LICENSE             MIT
 ```
 
-或者下载 Release 里的分享包 zip，解压后看「先看我-使用说明.txt」。
+## 说明
 
-首次双击被 macOS 安全拦截时：弹窗点「完成」（不要点废纸篓），跑上面那句解锁命令，再双击，弹窗点「仍要打开」。
-
-## 使用流程
-
-1. 看课听到不懂的地方，暂停视频
-2. 点浮窗小圆圈
-3. 拖动框住不懂的内容，松手（Esc 取消）
-4. 把截图发给你的 AI，说「讲解」
-
-## 常见问题
-
-- **截图黑屏**：部分视频平台防截屏。换浏览器网页版播放，或窗口不要全屏。
-- **点了不能框选**：系统设置 → 隐私与安全性 → 屏幕录制，给终端/讲解石勾选权限。
-- **换图标**：替换 `chiang.png`（任意方形图片），重新双击启动文件。
-- **改保留时长**：改 `main.swift` 里 `cleanupOldShots()` 的 `-3600`（秒）。
-
-## 文件说明
-
-| 文件 | 作用 |
-|---|---|
-| `讲解石.command` | 启动/自安装脚本（双击这个） |
-| `main.swift` | 浮窗源码（单文件，Cocoa） |
-| `chiang.png` | 图标图片（内嵌在启动脚本里，首次运行自动还原） |
-| `讲解石-说明书.md` | 详细说明书 |
-| `先看我-使用说明.txt` | 分享包使用说明 |
-
-编译产物装在 `~/Applications/讲解石.app`，截图在 `~/ai-team/study-shots/`。
+- Windows 版已做高分屏 DPI 适配与多显示器框选；如遇截图错位，请反馈缩放比例
+- 两个版本功能对齐：动画、短按截图、长按移动、右键退出、1 小时自动清理
 
 ## License
 
-[MIT](LICENSE)
+MIT
